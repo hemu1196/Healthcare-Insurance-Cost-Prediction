@@ -1,262 +1,138 @@
-# Healthcare Cost Prediction and Patient Risk Intelligence Platform
- 
-**Course:** 23CSE301 Machine Learning – Capstone Project  
-**Team No:** 8  
-**Section:** CSE-E  
-**Project Title:** Healthcare Cost Prediction and Patient Risk Intelligence Platform  
-**Dataset:** Medical Insurance Cost Prediction Dataset (`medical_insurance.csv`)  
-**Dataset Dimensions:** 100,000 rows × 54 columns  
-**University:** Amrita Vishwa Vidyapeetham  
-**Academic Year:** 2026–2027  
+# MedPredict – Clinical Analytics
 
-**Live Streamlit Application:** https://healthcare-insurance-cost-prediction-mekvzuvgfimmhccezb5qjp.streamlit.app/
+### Healthcare Cost Prediction & Patient Risk Intelligence Platform
 
-**GitHub Repository:** https://github.com/hemu1196/Healthcare-Insurance-Cost-Prediction
+An end-to-end Machine Learning platform for healthcare cost estimation, patient risk stratification, clinical data exploration, and intelligent patient segmentation.
+
+<p align="center">
+  **Live Application:** [MedPredict Clinical Analytics](https://healthcare-insurance-cost-prediction-mekvzuvgfimmhccezb5qjp.streamlit.app/)
+  <br/>
+  **Source Code:** [GitHub Repository](https://github.com/hemu1196/Healthcare-Insurance-Cost-Prediction)
+</p>
 
 ---
 
-## 1. Project Overview
+## Overview
 
-This project focuses on using Machine Learning to analyse healthcare insurance data and predict patient-related outcomes.
+**MedPredict Clinical Analytics** is an interactive healthcare intelligence platform that applies Machine Learning and predictive analytics to healthcare insurance data.
 
-We implemented three main Machine Learning tracks:
+The platform analyses patient demographics, lifestyle attributes, medical conditions, and healthcare utilization patterns to generate predictive insights through three major Machine Learning workflows:
 
-1. **Regression:** Predict the annual medical cost of a patient.
-2. **Classification:** Predict whether a patient belongs to the Low/Medium Risk or High Risk category.
-3. **Clustering:** Group patients with similar characteristics without using predefined target labels.
+- **Healthcare Cost Prediction:** Estimates annual medical expenditure using regression models.
+- **Patient Risk Intelligence:** Classifies patients into Low/Medium Risk and High Risk categories.
+- **Patient Segmentation:** Identifies groups of patients with similar characteristics using unsupervised learning.
 
-We implemented **10 Regression algorithms, 10 Classification algorithms, and 3 Clustering methods**, making a total of **23 machine learning implementations**.
+The platform combines data preprocessing, feature engineering, model training, evaluation, visualization, and interactive deployment through a centralized Streamlit dashboard.
 
-Along with the Jupyter Notebooks, we developed a **Streamlit web application** called MedPredict Analytics to demonstrate predictions, visualisations, and model comparisons.
+## Application Dashboard
 
-The project follows the requirements of the **23CSE301 Machine Learning Capstone Project – Review 1 and Review 2**.
+MedPredict provides a centralized analytics interface with dedicated modules for healthcare data exploration, predictive modelling, and system monitoring.
 
----
+### Core Dashboard
 
-## 2. Team Members
+The home dashboard provides an overview of the dataset, model capabilities, selected algorithms, and healthcare analytics visualizations.
 
-| Student Name | Register Number | 
-|---|---|---|
-| P. Hema Chandra | CB.SC.U4CSE24437 |  
-| K. Navadeep | CB.SC.U4CSE24466 |  
-| Rohan C. | CB.SC.U4CSE24441 |  
+### Application Modules
 
-All three team members are involved in understanding, testing, and presenting the complete project.
-
----
-
-## 3. Problem Statement
-
-Healthcare insurance datasets contain information about patient demographics, lifestyle habits, medical conditions, hospital visits, and insurance policies.
-
-Analysing this information manually can be difficult because of the large number of records and attributes.
-
-Our objective is to apply Machine Learning techniques to:
-
-- Estimate annual patient medical expenses.
-- Predict patient risk categories.
-- Identify groups of patients with similar characteristics.
-- Compare different Machine Learning algorithms.
-- Display results and predictions through an interactive web application.
-
----
-
-## 4. Project Objectives
-
-The main objectives of this project are:
-
-1. To load and understand the healthcare insurance dataset.
-2. To perform Exploratory Data Analysis (EDA).
-3. To identify and handle missing values and duplicate records.
-4. To perform feature encoding, scaling, and feature engineering.
-5. To implement all 10 required regression algorithms.
-6. To implement all 10 required classification algorithms.
-7. To implement K-Means and Agglomerative Hierarchical Clustering.
-8. To implement Divisive Clustering as an additional comparison.
-9. To evaluate algorithms using suitable performance metrics.
-10. To perform cross-validation and hyperparameter tuning.
-11. To generate model-specific visualisations and comparison graphs.
-12. To build and deploy a Streamlit GUI for project demonstration.
-
----
-
-## 5. Dataset Description
-
-**Dataset Name:** Medical Insurance Cost Prediction Dataset  
-**Dataset File:** `medical_insurance.csv`
-
-| Dataset Information | Value |
+| Module | Description |
 |---|---|
+| Home Dashboard | Centralized overview of dataset statistics, model information, and analytical visualizations. |
+| Dataset & EDA | Dataset exploration, descriptive statistics, missing-value analysis, and visualization. |
+| Healthcare Cost Prediction | Estimates annual medical costs using trained regression models. |
+| Patient Risk Prediction | Classifies patient risk into Low/Medium Risk or High Risk categories. |
+| Patient Segmentation | Groups patients using unsupervised clustering algorithms. |
+| Model Performance | Compares model performance across regression, classification, and clustering. |
+| About Project | Provides platform information, methodologies, and technical details. |
+| System & Pipeline Status | Provides access to system and machine learning pipeline information. |
+
+## Key Capabilities
+
+- Interactive healthcare analytics dashboard.
+- Annual medical cost estimation.
+- Patient risk classification.
+- Machine Learning model comparison.
+- Unsupervised patient segmentation.
+- Exploratory Data Analysis (EDA).
+- Automated missing-value handling.
+- Categorical encoding and numerical feature scaling.
+- Feature engineering and model optimization.
+- Model evaluation and performance visualization.
+- Saved model inference using Joblib.
+- Cloud deployment through Streamlit.
+
+---
+
+## Dataset Overview
+
+**Dataset:** Medical Insurance Cost Prediction Dataset  
+**File:** `medical_insurance.csv`
+
+| Attribute | Value |
+|---|---:|
 | Total Records | 100,000 |
-| Total Attributes | 54 |
-| Total Missing Values | 30,083 |
+| Total Features | 54 |
+| Missing Values | 30,083 |
 | Duplicate Records | 0 |
 | Regression Target | `annual_medical_cost` |
 | Classification Target | `is_high_risk` |
 
-### 5.1 Numerical Features
+### Feature Categories
 
-Examples include:
+**Numerical Features**
+- Age
+- BMI
+- Income
+- Annual Premium
+- Visits in the Previous Year
+- Hospitalizations in the Previous Three Years
+- Medication Count
+- Systolic Blood Pressure
+- Diastolic Blood Pressure
 
-- `age`
-- `bmi`
-- `income`
-- `annual_premium`
-- `visits_last_year`
-- `hospitalizations_last_3yrs`
-- `medication_count`
-- `systolic_bp`
-- `diastolic_bp`
+**Categorical Features**
+- Sex
+- Region
+- Urban/Rural
+- Education
+- Employment Status
+- Smoking Status
+- Alcohol Frequency
+- Insurance Plan Type
 
-### 5.2 Categorical Features
+**Medical and Lifestyle Indicators**
+- Hypertension
+- Diabetes
+- Asthma
+- Kidney Disease
+- Liver Disease
+- Cancer History
 
-Examples include:
+### Prediction Targets
 
-- `sex`
-- `region`
-- `urban_rural`
-- `education`
-- `employment_status`
-- `smoker`
-- `alcohol_freq`
-- `plan_type`
+**1. Annual Medical Cost – Regression**
 
-### 5.3 Binary Features
+Predicts estimated annual healthcare expenditure using patient-related attributes.
 
-Examples include:
+Target: `annual_medical_cost`
 
-- `hypertension`
-- `diabetes`
-- `asthma`
-- `kidney_disease`
-- `liver_disease`
-- `cancer_history`
+**2. Patient Risk – Classification**
 
-### 5.4 Target Variables
+Classifies patients into two risk categories.
 
-**Regression Target: `annual_medical_cost`**
-
-Represents the annual medical expenditure of a patient.
-
-**Classification Target: `is_high_risk`**
+Target: `is_high_risk`
 
 - `0` – Low/Medium Risk
 - `1` – High Risk
 
-### 5.5 Dataset Sampling
-
-The original dataset contains **100,000 records**.
-
-For faster training and classroom demonstration, we used the following samples:
-
-| Track | Sample Records |
-|---|---:|
-| Regression | 5,000 |
-| Classification | 5,000 |
-| Clustering | 1,200 |
-
-For regression and classification, an 80:20 training and testing split is used within the selected samples.
-
-The results reported below are from these experiments and do not represent training on the complete 100,000-record dataset.
-
 ---
 
-## 6. Exploratory Data Analysis (EDA)
+## Machine Learning Architecture
 
-Exploratory Data Analysis helps us understand the dataset before training the Machine Learning models.
+The platform implements 23 Machine Learning algorithms across three analytical workflows.
 
-### 6.1 Dataset Inspection
+### 1. Healthcare Cost Prediction – Regression
 
-We performed:
-
-- Displaying the first and last records.
-- Checking the dataset shape.
-- Checking column names and data types.
-- Identifying missing values.
-- Identifying duplicate records.
-- Viewing descriptive statistics.
-
-### 6.2 Missing Value Analysis
-
-We observed **30,083 missing values** in the `alcohol_freq` column.
-
-Missing categorical values are handled using suitable preprocessing techniques.
-
-We do not assume that missing alcohol-frequency values mean a patient does not consume alcohol.
-
-### 6.3 EDA Visualisations
-
-The notebooks include the following visualisations:
-
-| Visualisation | Purpose |
-|---|---|
-| Histogram | Understand numerical feature distributions |
-| Count Plot | Compare different categories |
-| Boxplot | Identify possible outliers |
-| Correlation Heatmap | Understand relationships between numerical variables |
-| Scatter Plot | Observe relationships between features |
-| Target Distribution | Understand the prediction target |
-
-EDA helps us understand the characteristics and limitations of the dataset.
-
----
-
-## 7. Data Preprocessing and Feature Engineering
-
-Before applying Machine Learning algorithms, we preprocess the dataset.
-
-### 7.1 Handling Missing Values
-
-We use:
-
-- Median imputation for numerical attributes.
-- Most frequent category imputation for categorical attributes.
-
-### 7.2 One-Hot Encoding
-
-Categorical features are converted into numerical form using One-Hot Encoding.
-
-### 7.3 Feature Scaling
-
-StandardScaler is used to scale numerical features.
-
-Scaling is particularly important for distance-based and margin-based algorithms such as KNN and SVM.
-
-### 7.4 Feature Engineering
-
-We created seven additional features:
-
-| Feature | Description |
-|---|---|
-| `BMI_Category` | Categorises patients based on BMI |
-| `Age_Group` | Divides patients into age groups |
-| `Lifestyle_Risk_Score` | Combines selected lifestyle-related factors |
-| `Hospital_Utilization_Score` | Combines hospital visits and procedures |
-| `Insurance_Coverage_Ratio` | Calculates a ratio based on premium and deductible |
-| `Total_Chronic_Diseases` | Counts selected chronic disease indicators |
-| `Claim_Severity_Index` | Combines selected patient and hospital-related factors |
-
-These features are created to represent potentially useful patterns in the dataset.
-
-### 7.5 Data Leakage Prevention
-
-We removed target columns, patient identifiers, and selected outcome-related attributes from the predictors.
-
-For supervised learning, preprocessing is fitted using training data and then applied to testing data.
-
-This reduces obvious data leakage, although possible indirect relationships between features and targets still require careful evaluation.
-
----
-
-## 8. Regression Track
-
-**Notebook:** `notebooks/regression.ipynb`
-
-### 8.1 Objective
-
-To predict the estimated annual medical cost using supervised Machine Learning algorithms.
-
-### 8.2 Regression Algorithms Implemented
+**Objective:** Estimate annual medical expenditure using supervised learning.
 
 | No. | Algorithm |
 |---|---|
@@ -271,188 +147,143 @@ To predict the estimated annual medical cost using supervised Machine Learning a
 | 9 | Support Vector Regressor (SVR) |
 | 10 | K-Nearest Neighbors Regressor |
 
-### 8.3 Regression Evaluation Metrics
+**Evaluation Metrics**
 
-**R² Score**
+- R² Score
+- Root Mean Squared Error (RMSE)
+- Mean Absolute Error (MAE)
 
-Measures how much variation in the target is explained by the model. Higher values are generally better.
+The dashboard identifies a Tuned Random Forest model as its top regressor, displaying an R² score of 0.9978.
 
-**RMSE – Root Mean Squared Error**
+### 2. Patient Risk Intelligence – Classification
 
-Measures prediction error while giving more importance to larger errors. Lower values are better.
-
-**MAE – Mean Absolute Error**
-
-Measures the average absolute difference between actual and predicted values. Lower values are better.
-
-### 8.4 Regression Results
-
-Based on the recorded results in our regression notebook:
-
-| Selected Model | R² Score | RMSE | MAE |
-|---|---:|---:|---:|
-| Lasso Regression | 0.1998 | 2667.94 | 1692.05 |
-
-**Selected Model:** Lasso Regression
-
-Lasso achieved the highest recorded held-out R² in this experiment.
-
-An R² score of approximately 0.20 indicates that the model explains about 20% of the variation in annual medical costs in the test sample.
-
-### 8.5 Regression Visualisations
-
-Our notebook includes:
-
-- Actual vs Predicted plots.
-- Residual plots.
-- R² comparison graphs.
-- RMSE and MAE comparison graphs.
-- Decision Tree visualisation.
-- Feature importance graphs.
-- Hyperparameter tuning results.
-- Five-fold cross-validation results.
-
-### 8.6 Hyperparameter Tuning
-
-We applied GridSearchCV to selected regression models, including Ridge and Random Forest.
-
-Five-fold cross-validation was also used to examine model performance across different training and validation splits.
-
----
-
-## 9. Classification Track
-
-**Notebook:** `notebooks/classification.ipynb`
-
-### 9.1 Objective
-
-To classify patients into Low/Medium Risk and High Risk categories.
-
-### 9.2 Classification Algorithms Implemented
-
-**Part A – Review 1**
+**Objective:** Identify patient risk categories using supervised classification.
 
 | No. | Algorithm |
 |---|---|
 | 1 | Logistic Regression |
-| 2 | K-Nearest Neighbors Classifier |
+| 2 | K-Nearest Neighbors |
 | 3 | Gaussian Naive Bayes |
 | 4 | Decision Tree Classifier |
-| 5 | Support Vector Machine (SVC) |
-
-**Part B – Review 2**
-
-| No. | Algorithm |
-|---|---|
+| 5 | Support Vector Machine |
 | 6 | Random Forest Classifier |
 | 7 | AdaBoost Classifier |
 | 8 | Gradient Boosting Classifier |
 | 9 | Bagging Classifier |
-| 10 | Multi-Layer Perceptron (MLP Classifier) |
+| 10 | Multi-Layer Perceptron |
 
-### 9.3 Classification Evaluation Metrics
+**Evaluation Metrics**
 
-**Accuracy:** Proportion of correctly classified records.
+- Accuracy
+- Precision
+- Recall
+- Weighted F1 Score
+- ROC-AUC
 
-**Precision:** Measures how many predicted cases in a class actually belong to that class.
+The dashboard highlights Gradient Boosting as its top classifier, displaying a Weighted F1 Score of 0.9940.
 
-**Recall:** Measures how many actual cases in a class are identified correctly.
+### 3. Patient Segmentation – Clustering
 
-**Weighted F1 Score:** Combines precision and recall while accounting for the number of samples in each class.
-
-**ROC-AUC:** Measures how well the classifier separates the two risk categories across different thresholds.
-
-### 9.4 Classification Results
-
-Based on the recorded results in our classification notebook:
-
-| Selected Model | Accuracy | Weighted F1 | ROC-AUC |
-|---|---:|---:|---:|
-| Gradient Boosting Classifier | 0.9940 | 0.9940 | 0.9999 |
-
-**Selected Model:** Gradient Boosting Classifier
-
-Gradient Boosting achieved the highest recorded weighted F1 in this comparison.
-
-These results show strong performance on the selected dataset sample. However, high classification scores should be checked for possible hidden data leakage and dataset-specific relationships.
-
-### 9.5 Classification Visualisations
-
-Our notebook includes:
-
-- Confusion matrices.
-- ROC curves.
-- Accuracy comparison plots.
-- Precision and Recall comparison plots.
-- Weighted F1 comparison plots.
-- Decision Tree visualisation.
-- Feature importance graphs.
-- MLP training-loss graph.
-- Consolidated comparison of all 10 classifiers.
-
-### 9.6 Hyperparameter Tuning
-
-We performed cross-validation and hyperparameter tuning for selected classifiers.
-
-In the recorded Random Forest tuning experiment, the mean cross-validated weighted F1 improved by approximately 0.004.
-
-This helps demonstrate the importance of selecting suitable model parameters.
-
----
-
-## 10. Clustering Track
-
-**Notebook:** `notebooks/clustering.ipynb`
-
-### 10.1 Objective
-
-To group patients with similar characteristics without using predefined target labels during model fitting.
-
-### 10.2 Clustering Algorithms Implemented
+**Objective:** Discover groups of patients with similar characteristics without using predefined target labels during clustering.
 
 | No. | Algorithm | Approach |
 |---|---|---|
-| 1 | K-Means Clustering | Centroid-based |
-| 2 | Agglomerative Hierarchical Clustering | Bottom-up |
-| 3 | Divisive Clustering (Bisecting K-Means) | Top-down |
+| 1 | K-Means | Centroid-Based |
+| 2 | Agglomerative Hierarchical Clustering | Bottom-Up |
+| 3 | Bisecting K-Means | Top-Down |
 
-K-Means and Agglomerative Hierarchical Clustering are required by the course guidelines.
+**Clustering Evaluation Metrics**
 
-Divisive Clustering was implemented as an additional comparison.
+- Silhouette Score
+- Davies-Bouldin Index
+- Calinski-Harabasz Index
 
-### 10.3 K-Means Clustering
+**Visualization Techniques**
 
-K-Means divides patients into clusters based on similarity.
+- Elbow Method
+- Silhouette Analysis
+- Hierarchical Dendrogram
+- Principal Component Analysis (PCA)
+- t-SNE Visualization
+- Cluster Distribution
+- Cluster Profile Heatmaps
 
-We used the Elbow Method and Silhouette Score to examine different values of K.
+---
 
-### 10.4 Agglomerative Hierarchical Clustering
+## Data Processing & Feature Engineering
 
-Agglomerative clustering begins by treating every patient as an individual cluster.
+The platform incorporates a structured data preparation pipeline.
 
-It gradually merges similar clusters.
+### Data Cleaning
+- Dataset inspection and validation.
+- Missing-value identification.
+- Duplicate record analysis.
+- Numerical and categorical data preprocessing.
 
-We used a dendrogram to visualise the hierarchical merging process.
+### Missing-Value Imputation
+- Median imputation for numerical features.
+- Most-frequent-value imputation for categorical features.
 
-### 10.5 Divisive Clustering
+The dataset contains 30,083 missing values in `alcohol_freq`. Missing values are handled through categorical imputation rather than assuming that missing entries indicate non-consumption.
 
-Divisive clustering follows a top-down approach.
+### Feature Encoding
+Categorical attributes are transformed into numerical representations using One-Hot Encoding.
 
-It starts with a larger group and divides it into smaller groups.
+### Feature Scaling
+StandardScaler is applied to numerical features where required, particularly for distance-based and margin-based algorithms.
 
-We implemented Bisecting K-Means as our divisive clustering method.
+### Feature Engineering
 
-### 10.6 Clustering Evaluation Metrics
+Seven additional features are constructed:
 
-**Silhouette Score:** Measures how well points fit within their assigned clusters. Higher is better.
+| Feature | Purpose |
+|---|---|
+| `BMI_Category` | BMI-based patient categorization |
+| `Age_Group` | Age-based grouping |
+| `Lifestyle_Risk_Score` | Combines selected lifestyle indicators |
+| `Hospital_Utilization_Score` | Represents healthcare utilization |
+| `Insurance_Coverage_Ratio` | Represents premium and deductible relationships |
+| `Total_Chronic_Diseases` | Counts selected chronic disease indicators |
+| `Claim_Severity_Index` | Combines selected patient and healthcare-related factors |
 
-**Davies-Bouldin Index:** Measures cluster similarity relative to internal dispersion. Lower is better.
+### Data Leakage Prevention
 
-**Calinski-Harabasz Index:** Compares between-cluster separation with within-cluster dispersion. Higher is generally better.
+- Target variables and patient identifiers are excluded from predictors.
+- Preprocessing is fitted using training data.
+- Training and testing datasets are separated.
+- Potential indirect relationships between features and prediction targets require further validation.
 
-### 10.7 Clustering Results
+---
 
-The clustering experiment used 1,200 sampled patients.
+## Model Evaluation & Performance
+
+Model performance is assessed using appropriate evaluation metrics for each Machine Learning workflow.
+
+### Dashboard Performance Highlights
+
+| Workflow | Selected Model | Dashboard Metric |
+|---|---|---:|
+| Regression | Tuned Random Forest | R² = 0.9978 |
+| Classification | Gradient Boosting | Weighted F1 = 0.9940 |
+| Clustering | K-Means | Silhouette = 0.125 |
+
+**Experimental Note:** The dashboard-displayed Random Forest result and the separately recorded regression notebook result (Lasso R² = 0.1998) are different. They should not be treated as directly comparable until the evaluation dataset, target transformation, preprocessing pipeline, and train/test split are verified. The displayed dashboard metrics are experimental results, not independently validated clinical performance.
+
+### Recorded Regression Experiment
+
+| Model | R² | RMSE | MAE |
+|---|---:|---:|---:|
+| Lasso Regression | 0.1998 | 2667.94 | 1692.05 |
+
+### Recorded Classification Experiment
+
+| Model | Accuracy | Weighted F1 | ROC-AUC |
+|---|---:|---:|---:|
+| Gradient Boosting | 0.9940 | 0.9940 | 0.9999 |
+
+Classification results require further validation for possible indirect target leakage and dataset-specific relationships.
+
+### Recorded Clustering Experiment
 
 | Algorithm | Silhouette | Davies-Bouldin | Calinski-Harabasz |
 |---|---:|---:|---:|
@@ -460,100 +291,32 @@ The clustering experiment used 1,200 sampled patients.
 | Agglomerative | 0.052 | 3.690 | 76.45 |
 | Divisive | 0.121 | 3.295 | 104.43 |
 
-**Selected Clustering Method:** K-Means
-
-K-Means achieved the highest Silhouette Score in this experiment.
-
-However, the relatively low Silhouette Scores indicate that the clusters are not strongly separated.
-
-### 10.8 Clustering Visualisations
-
-Our notebook includes:
-
-- Elbow Curve.
-- Silhouette Score vs K.
-- Agglomerative Dendrogram.
-- PCA 2D Scatter Plots.
-- t-SNE Visualisation.
-- Cluster-size Bar Charts.
-- Cluster Profile Heatmap.
-- Comparison of Clustering Evaluation Metrics.
+K-Means achieved the highest Silhouette Score in the recorded experiment. However, the relatively low scores indicate limited cluster separation.
 
 ---
 
-## 11. Streamlit Web Application
+## Technology Stack
 
-We developed a Streamlit web application called **MedPredict Analytics** to demonstrate our project.
-
-### Live Streamlit Application
-
-https://healthcare-insurance-cost-prediction-mekvzuvgfimmhccezb5qjp.streamlit.app/
-
-### Main Features
-
-**1. Home Dashboard**
-
-Displays the dataset summary, total algorithms, target distributions, and model comparison graphs.
-
-**2. Dataset & EDA**
-
-Displays dataset information, missing-value analysis, descriptive statistics, and EDA visualisations.
-
-**3. Healthcare Cost Prediction**
-
-Allows users to enter patient information and obtain an estimated annual medical cost.
-
-**4. Patient Risk Prediction**
-
-Allows users to enter patient information and predict a risk category.
-
-**5. Patient Segmentation**
-
-Displays patient groups and clustering results.
-
-**6. Model Performance**
-
-Shows regression, classification, and clustering comparison results.
-
-**7. About Project**
-
-Displays project information, methods, and technologies.
-
-### How the Streamlit Application Works
-
-1. The user enters the required patient information.
-2. Streamlit receives the input.
-3. The saved preprocessing pipeline transforms the input.
-4. The trained Machine Learning model makes a prediction.
-5. The application displays the predicted result.
-
-We used Joblib to save and load trained models so predictions can be generated without retraining the models every time.
-
-**Note:** This application is developed for academic demonstration and should not be used for real clinical decisions.
-
----
-
-## 12. Technologies Used
-
-| Technology | Purpose |
+| Technology | Application |
 |---|---|
-| Python | Programming language |
-| Pandas | Dataset loading and manipulation |
-| NumPy | Numerical operations |
-| Matplotlib | Creating graphs |
-| Seaborn | Statistical visualisations |
-| Scikit-learn | Machine Learning algorithms |
+| Python | Core programming language |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical computation |
+| Scikit-learn | Machine Learning implementation |
 | SciPy | Hierarchical clustering |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
 | PCA | Dimensionality reduction |
-| t-SNE | Cluster visualisation |
-| Jupyter Notebook | Model training and evaluation |
-| Streamlit | Interactive GUI |
-| Joblib | Saving trained models |
-| GitHub | Version control and project hosting |
+| t-SNE | High-dimensional data visualization |
+| Jupyter Notebook | Model development and experimentation |
+| Streamlit | Interactive web application |
+| Joblib | Model serialization and loading |
+| Git & GitHub | Version control and source code management |
+| Streamlit Cloud | Application deployment |
 
 ---
 
-## 13. Project Folder Structure
+## Project Structure
 
 ```text
 Healthcare-Insurance-Cost-Prediction/
@@ -576,35 +339,73 @@ Healthcare-Insurance-Cost-Prediction/
 │   └── Model Comparison Tables
 │
 ├── requirements.txt
+│
 └── README.md
 ```
 
 ---
 
-## 14. How to Run the Project
+## Installation & Setup
 
-### Step 1: Clone the GitHub Repository
+### Prerequisites
+
+- Python 3.9 or later
+- pip package manager
+- Git
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/hemu1196/Healthcare-Insurance-Cost-Prediction.git
+
 cd Healthcare-Insurance-Cost-Prediction
 ```
 
-Alternatively, download the project as a ZIP file from GitHub and extract it.
+### 2. Create a Virtual Environment
 
-### Step 2: Install Required Libraries
+**macOS / Linux**
 
 ```bash
-python3 -m pip install -r requirements.txt
+python3 -m venv venv
+
+source venv/bin/activate
 ```
 
-### Step 3: Open the Jupyter Notebooks
+**Windows**
+
+```bash
+python -m venv venv
+
+venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+
+pip install -r requirements.txt
+```
+
+### 4. Launch the Streamlit Application
+
+```bash
+streamlit run app/app.py
+```
+
+The application will be accessible at:
+
+```text
+http://localhost:8501
+```
+
+### 5. Run the Machine Learning Notebooks
 
 ```bash
 jupyter notebook
 ```
 
-Open and run:
+Open the notebooks:
 
 ```text
 notebooks/regression.ipynb
@@ -612,99 +413,78 @@ notebooks/classification.ipynb
 notebooks/clustering.ipynb
 ```
 
-Run the notebook cells from top to bottom to generate the results and visualisations.
-
-### Step 4: Run the Streamlit Application
-
-```bash
-streamlit run app/app.py
-```
-
-The application normally opens at:
-
-http://localhost:8501
-
-You can also use our publicly deployed application:
-
-https://healthcare-insurance-cost-prediction-mekvzuvgfimmhccezb5qjp.streamlit.app/
+Execute the notebook cells in sequence to reproduce the corresponding experiments and visualizations.
 
 ---
 
-## 15. Review 2 Deliverables
+## Application Workflow
 
-Our project follows the official capstone evaluation guidelines.
+The platform follows a structured prediction workflow:
 
-| Deliverable | Implementation |
-|---|---|
-| D1 – Jupyter Notebooks | Three notebooks for the three tracks |
-| D2 – GitHub Repository | Version control and meaningful commits |
-| D3 – Comparison Tables | Regression, Classification, and Clustering |
-| D4 – Visualisations | Model-specific graphs and EDA |
-| D5 – README | Project description and instructions |
-| D6 – Classification Comparison | All 10 classifiers |
-| D7 – Clustering Visualisations | Elbow, Dendrogram, PCA, t-SNE |
-| D8 – GUI / Deployment | Streamlit Web Application |
+1. User accesses the MedPredict dashboard.
+2. Patient-related information is entered through the relevant prediction module.
+3. Input data is processed using the saved preprocessing pipeline.
+4. The selected trained Machine Learning model generates a prediction.
+5. Results are presented through the interactive application.
+6. Analytical visualizations and model performance information support further exploration.
 
-The working Streamlit GUI and public deployment are included for the optional bonus component.
+Joblib is used to persist trained models and load them for inference without retraining during every prediction request.
 
 ---
 
-## 16. Project Limitations
+## Project Limitations
 
-1. We used smaller samples to reduce training and execution time.
-2. Regression performance is limited by the information available in the selected features.
-3. Classification scores require additional validation for possible indirect target leakage.
-4. Clustering results indicate relatively weak separation among groups.
-5. Our application is intended for academic demonstration, not real medical diagnosis.
+- Regression and classification experiments use sampled subsets of the original dataset.
+- Clustering experiments use 1,200 sampled records.
+- Regression performance depends on the quality and predictive strength of the available features.
+- Classification performance requires additional independent validation.
+- Clustering results show relatively weak separation between patient groups.
+- Dataset-derived predictions do not establish clinical validity or diagnostic accuracy.
 
----
+## Future Roadmap
 
-## 17. Future Improvements
+Potential enhancements include:
 
-We plan to:
-
-1. Train and evaluate models on the complete dataset.
-2. Improve feature selection and handle possible hidden data leakage.
-3. Test models on independent datasets.
-4. Explore additional techniques to improve cost prediction.
-5. Improve cluster interpretation.
-6. Add more features and improvements to the Streamlit interface.
-
----
-
-## 18. Conclusion
-
-In this Machine Learning Capstone Project, we implemented **10 Regression algorithms, 10 Classification algorithms, and 3 Clustering methods** for healthcare insurance data analysis.
-
-We performed dataset inspection, EDA, data preprocessing, feature engineering, model training, evaluation, hyperparameter tuning, and result visualisation.
-
-Our classification models achieved strong results on the selected sample, while regression and clustering showed areas where further improvements are possible.
-
-We also developed and deployed a Streamlit application to demonstrate the project interactively.
-
-Through this project, we gained practical experience in supervised learning, unsupervised learning, model evaluation, data visualisation, and web application deployment.
+- Independent dataset validation.
+- Improved feature selection and model generalization.
+- Further investigation of data leakage.
+- Advanced ensemble and predictive modelling techniques.
+- Improved patient segmentation and interpretability.
+- Enhanced dashboard analytics and reporting.
+- Expanded model monitoring and pipeline diagnostics.
+- Additional visualization and user experience improvements.
 
 ---
 
-### References
+## Author
 
-- 23CSE301 Machine Learning Capstone Project Guidelines
-- Medical Insurance Cost Prediction Dataset
-- Scikit-learn Documentation
-- Pandas Documentation
-- NumPy Documentation
-- Matplotlib Documentation
-- Seaborn Documentation
-- Streamlit Documentation
+**Hema Chandra**
+
+Machine Learning | Python | Predictive Analytics | Healthcare Technology | Data Science
+
+GitHub: [@hemu1196](https://github.com/hemu1196)
+
+Project Repository: [Healthcare Insurance Cost Prediction](https://github.com/hemu1196/Healthcare-Insurance-Cost-Prediction)
 
 ---
 
-**Developed by Team 08 – CSE-E**
+## References & Documentation
 
-**23CSE301 Machine Learning Capstone Project**  
-**Amrita Vishwa Vidyapeetham**  
-**Academic Year: 2026–2027**
+- [Scikit-learn Documentation](https://scikit-learn.org/stable/)
+- [Pandas Documentation](https://pandas.pydata.org/docs/)
+- [NumPy Documentation](https://numpy.org/doc/)
+- [Matplotlib Documentation](https://matplotlib.org/stable/)
+- [Seaborn Documentation](https://seaborn.pydata.org/)
+- [Streamlit Documentation](https://docs.streamlit.io/)
 
-**Project:** Healthcare Cost Prediction and Patient Risk Intelligence Platform
+---
 
-**Live Demo:** https://healthcare-insurance-cost-prediction-mekvzuvgfimmhccezb5qjp.streamlit.app/
+## Disclaimer
+
+MedPredict Clinical Analytics is an experimental Machine Learning and healthcare analytics platform developed for predictive modelling and educational demonstration.
+
+Its predictions and risk classifications are based on the available dataset and trained models. They are not medical diagnoses, clinical recommendations, or substitutes for professional healthcare assessment.
+
+**MedPredict – Clinical Analytics**
+
+*Transforming Healthcare Data into Predictive Intelligence.*
