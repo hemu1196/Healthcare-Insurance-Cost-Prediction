@@ -4,11 +4,9 @@
 
 An end-to-end Machine Learning platform for healthcare cost estimation, patient risk stratification, clinical data exploration, and intelligent patient segmentation.
 
-<p align="center">
-  **Live Application:** [MedPredict Clinical Analytics](https://healthcare-insurance-cost-prediction-mekvzuvgfimmhccezb5qjp.streamlit.app/)
-  <br/>
-  **Source Code:** [GitHub Repository](https://github.com/hemu1196/Healthcare-Insurance-Cost-Prediction)
-</p>
+**Live Demo:** https://healthcare-insurance-cost-prediction-mekvzuvgfimmhccezb5qjp.streamlit.app/
+
+**GitHub:** https://github.com/hemu1196/Healthcare-Insurance-Cost-Prediction
 
 ---
 
